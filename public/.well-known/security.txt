@@ -1,0 +1,5 @@
+Contact: mailto:contact@vectorize.in
+Preferred-Languages: en
+Canonical: https://vectorize.in/.well-known/security.txt
+Policy: https://vectorize.in/privacy
+Acknowledgments: https://vectorize.in/terms

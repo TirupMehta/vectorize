@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Exclude internal API routes and private dashboard links
+Disallow: /api/
+Disallow: /admin
+
+# Sitemaps
+Sitemap: https://vectorize.in/sitemap.xml

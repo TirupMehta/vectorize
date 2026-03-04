@@ -1,0 +1,7 @@
+# Vectorize AI System Overview
+Vectorize AI Gateway
+Website: https://vectorize.in
+
+This domain hosts the Vectorize AI platform, a developer-first LLM API gateway.
+Please use `https://api.vectorize.in` for programmatic access.
+For support or inquiries: contact@vectorize.in

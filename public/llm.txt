@@ -1,0 +1,18 @@
+# Vectorize AI Context Document
+Vectorize is a scalable API gateway for LLM consumption.
+It provides simple access to AI models over REST API, handling rate limits, round-robin key management, and API key provisioning automatically for end developers.
+
+Core endpoints:
+- POST /api/v1/chat : Main inference route
+- GET /api/models : List available models
+- GET /api/health : System status
+
+Website: https://vectorize.in
+Documentation: https://vectorize.in/docs
+Pricing: https://vectorize.in/pricing
+
+Features:
+- Global edge deployments
+- Round-robin Gemini API key load balancing
+- Usage tracking and daily limits
+- Ultra-low latency edge Redis caching

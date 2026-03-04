@@ -6,10 +6,27 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Vectorize - AI that just works",
+  title: "Vectorize | Developer-First AI Gateway Infrastructure",
   description:
-    "Access powerful Gemini AI through our clean, simple API. No Google account needed, no API key management, no configuration headaches.",
-    generator: 'v0.dev'
+    "Vectorize is a powerful, production-ready AI gateway. Access Gemini AI strictly through a simple API with round-robin load balancing, rate limiting, and zero configuration.",
+  keywords: ["AI Gateway", "Gemini API", "LLM Infrastructure", "Developer Tools", "AI Load Balancing", "Vectorize"],
+  authors: [{ name: "Tirup Mehta", url: "https://vectorize.in" }],
+  creator: "Tirup Mehta",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://vectorize.in",
+    title: "Vectorize | Developer-First AI Gateway",
+    description: "Production-ready AI gateway for managing LLM APIs.",
+    siteName: "Vectorize",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vectorize | Developer-First AI Gateway",
+    description: "Production-ready AI gateway for managing LLM APIs.",
+    creator: "@TirupMehta",
+  },
+  generator: "Next.js",
 }
 
 export default function RootLayout({
