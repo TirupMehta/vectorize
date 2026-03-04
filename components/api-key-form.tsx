@@ -10,15 +10,24 @@ import { Label } from "@/components/ui/label"
 import { Copy } from "lucide-react"
 import Link from "next/link"
 
+const INVITE_ONLY_MODE = true // Set this to false to re-enable public signups!
+
 export default function ApiKeyForm() {
   const [email, setEmail] = useState("")
   const [apiKey, setApiKey] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const [copied, setCopied] = useState(false)
+  const [showPopup, setShowPopup] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    if (INVITE_ONLY_MODE) {
+      setShowPopup(true)
+      return
+    }
+
     setLoading(true)
     setError("")
 
@@ -105,6 +114,50 @@ export default function ApiKeyForm() {
           By generating an API key, you agree to our <Link href="/terms" className="underline hover:text-black">Terms of Service</Link> and <Link href="/privacy" className="underline hover:text-black">Privacy Policy</Link>.
         </p>
       </CardFooter>
+
+      {/* Invite Only Popup Modal */}
+      {showPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-8 relative animate-in zoom-in-95 duration-200">
+            <button
+              onClick={() => setShowPopup(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+            </button>
+
+            <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><circle cx="12" cy="12" r="4" /></svg>
+            </div>
+
+            <h3 className="text-2xl font-bold text-center mb-3 text-black">Personal Project</h3>
+            <p className="text-center text-gray-600 mb-6 leading-relaxed">
+              Thank you for your interest in Vectorize! This is currently a private personal project and automated public signups are temporarily closed.
+            </p>
+            <div className="bg-gray-50 border border-gray-100 rounded-lg p-4 mb-6">
+              <p className="text-sm text-center text-gray-700 font-medium">
+                Want to use this service?
+              </p>
+              <p className="text-sm text-center text-gray-600 mt-1">
+                Reach out and I'll provision an API key for you directly.
+              </p>
+              <a
+                href="mailto:contact@vectorize.in"
+                className="block text-center text-blue-600 font-semibold hover:underline mt-2"
+              >
+                contact@vectorize.in
+              </a>
+            </div>
+
+            <Button
+              onClick={() => setShowPopup(false)}
+              className="w-full bg-black text-white"
+            >
+              Understood
+            </Button>
+          </div>
+        </div>
+      )}
     </Card>
   )
 }
