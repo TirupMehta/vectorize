@@ -22,14 +22,6 @@
       "dest": "/$1"
     }
   ],
-  "env": {
-    "DATABASE_URL": "@neon-database-url",
-    "KV_REST_API_URL": "@upstash-redis-url",
-    "KV_REST_API_TOKEN": "@upstash-redis-token",
-    "GEMINI_API_KEY_1": "@gemini-api-key-1",
-    "RESEND_API_KEY": "@resend-api-key",
-    "FROM_EMAIL": "@from-email"
-  },
   "functions": {
     "app/api/v1/chat/route.ts": {
       "maxDuration": 30
