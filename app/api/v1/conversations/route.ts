@@ -3,7 +3,7 @@ import { getUserConversations, getConversationHistory, deleteConversation } from
 import { getUserByApiKey } from "@/lib/db"
 
 async function validateApiKey(apiKey: string) {
-  if (!apiKey || (!apiKey.startsWith("vectorize_") && !apiKey.startsWith("begins_"))) {
+  if (!apiKey || !apiKey.startsWith("vectorize_")) {
     return null
   }
 
