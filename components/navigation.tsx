@@ -18,8 +18,8 @@ export default function Navigation() {
   return (
     <nav className="w-full px-6 py-6 md:px-12 border-b border-gray-200">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
-          <span className="font-bold text-xl tracking-tight hidden sm:inline-block">
+        <Link href="/" className="text-3xl font-bold tracking-tight">
+          <span className="font-bold text-2xl tracking-tight hidden sm:inline-block">
             Vectorize
           </span>
         </Link>
