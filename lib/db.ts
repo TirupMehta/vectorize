@@ -134,3 +134,15 @@ export async function getDailyStats(): Promise<{ users: number; requests: number
 export async function updateUserCompanyContext(userId: string, context: string): Promise<void> {
     await sql`UPDATE users SET company_context = ${context}, updated_at = NOW() WHERE id = ${userId}`
 }
+
+// Regenerate (rotate) a user's API key
+export async function updateUserApiKey(oldApiKey: string, newApiKey: string): Promise<User | null> {
+    const rows = await sql`
+        UPDATE users
+        SET api_key = ${newApiKey}, updated_at = NOW()
+        WHERE api_key = ${oldApiKey}
+        RETURNING *
+    `
+    if (rows.length === 0) return null
+    return rows[0] as User
+}

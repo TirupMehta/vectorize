@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { getUserByApiKey, incrementUserUsage, logApiUsage } from "@/lib/db"
+import { getUserByApiKey, incrementUserUsage } from "@/lib/db"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import { getConversationHistory, addMessageToConversation, createNewConversation } from "@/lib/conversation"
 
@@ -165,22 +165,15 @@ export async function POST(request: NextRequest) {
     const tokensUsed = Math.ceil((message.length + text.length) / 4)
     const responseTime = Date.now() - start
 
-    // Track usage (best effort)
+    // Increment usage counter in DB (best effort — never block the response)
     try {
       await incrementUserUsage(user.id, tokensUsed)
-      await logApiUsage({
-        user_id: user.id,
-        api_key: user.api_key,
-        endpoint: "/api/v1/chat",
-        tokens_used: tokensUsed,
-        response_time: responseTime,
-        status_code: 200,
-        prompt_length: message.length,
-        response_length: text.length,
-      })
-    } catch (err) {
-      console.error("Failed to track usage:", err)
+    } catch {
+      // ignore — usage tracking failure should not affect the user
     }
+
+    const requestsUsed = (user.requests_used ?? 0) + 1
+    const remaining = Math.max((user.requests_limit ?? 100) - requestsUsed, 0)
 
     return json({
       response: text,
@@ -189,7 +182,7 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
       user_plan: user.plan || "free",
       cached: false,
-      remaining_requests: Math.max(0, (user.requests_limit || 0) - (user.requests_used || 0) - 1),
+      remaining_requests: remaining,
       conversation_id: activeConversationId,
       response_time_ms: responseTime,
     })
