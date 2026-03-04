@@ -17,97 +17,67 @@ export default function TermsPage() {
         <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
         <p className="text-sm text-gray-600 mb-8">Last updated: March 4, 2026</p>
 
-        <div className="space-y-8 text-lg leading-relaxed">
-          <section>
-            <h2 className="text-2xl font-bold mb-4">1. Acceptance of Terms</h2>
-            <p>
-              By accessing and using the Vectorize API service, you accept and agree to be bound by the terms and provision
-              of this agreement. If you do not agree to abide by the above, please do not use this service.
-            </p>
-          </section>
+        <div className="space-y-6 text-gray-700 leading-relaxed">
+          <p className="text-lg">
+            This API Terms of Service ("Agreement") is a legal agreement between you ("Developer", "you") and Vectorize ("Company", "we", "us") governing your use of the Vectorize API, software development kits, and related documentation (collectively, the "API").
+          </p>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">2. Description of Service</h2>
-            <p>
-              Vectorize provides an AI API service that allows developers to integrate artificial intelligence capabilities
-              into their applications. The service is provided "as is" and we reserve the right to modify or discontinue
-              the service at any time.
+          <div className="pt-4">
+            <h2 className="text-xl font-bold text-black mb-3">1. License and Access</h2>
+            <p className="mb-3">
+              Subject to your compliance with this Agreement, Vectorize grants you a limited, non-exclusive, non-sublicensable, non-transferrable, non-assignable, revocable license to access and use the API to develop, test, and support your application.
             </p>
-          </section>
+            <p>
+              You may not use the API in any manner that violates any laws, infringes any rights of any person or entity, or violates this Agreement.
+            </p>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">3. API Usage and Limitations</h2>
-            <ul className="list-disc list-inside space-y-2">
-              <li>You must use a valid API key for all requests</li>
-              <li>Rate limits apply based on your subscription plan</li>
-              <li>You may not abuse, overload, or attempt to circumvent our systems</li>
-              <li>You are responsible for all activity that occurs under your API key</li>
+          <div className="pt-4">
+            <h2 className="text-xl font-bold text-black mb-3">2. API Usage Restrictions</h2>
+            <p className="mb-3">When using the Vectorize API, you must not:</p>
+            <ul className="list-disc list-inside space-y-1 ml-4">
+              <li>Share your API key or use another developer's API key.</li>
+              <li>Reverse engineer, decompile, or disassemble the API.</li>
+              <li>Use the API to transmit malware, viruses, or other harmful code.</li>
+              <li>Substantially replicate products or services offered by Vectorize.</li>
+              <li>Use the API for high-risk activities where failure could lead to death or injury.</li>
             </ul>
-          </section>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">4. Prohibited Uses</h2>
-            <p>You may not use our service for:</p>
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li>Illegal activities or content that violates applicable laws</li>
-              <li>Generating harmful, abusive, or offensive content</li>
-              <li>Attempting to reverse engineer or replicate our service</li>
-              <li>Reselling or redistributing our API without permission</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-4">5. Privacy and Data</h2>
+          <div className="pt-4">
+            <h2 className="text-xl font-bold text-black mb-3">3. Rate Limits and Fair Use</h2>
             <p>
-              We respect your privacy and handle data according to our Privacy Policy. We may log API requests for
-              monitoring, debugging, and improving our service. We do not store or use your input data for training
-              purposes.
+              You agree not to attempt to circumvent the rate limitations established for your account tier. Vectorize may, at its sole discretion, adjust rate limits, throttle your requests, or suspend your access if your usage negatively impacts the stability of our infrastructure.
             </p>
-          </section>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">6. Payment and Billing</h2>
+          <div className="pt-4">
+            <h2 className="text-xl font-bold text-black mb-3">4. Intellectual Property</h2>
             <p>
-              Paid plans are billed according to the pricing displayed on our website. All fees are non-refundable
-              unless required by law. We reserve the right to change pricing with 30 days notice.
+              Vectorize retains all right, title, and interest in and to the API, including all intellectual property rights therein. You agree not to obscure, remove, or alter any proprietary notices displayed by the API. You retain ownership of your application and any data you transmit through the API.
             </p>
-          </section>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">7. Limitation of Liability</h2>
+          <div className="pt-4">
+            <h2 className="text-xl font-bold text-black mb-3">5. Disclaimer of Warranties</h2>
+            <p className="uppercase text-sm tracking-wide font-semibold mb-2">The API is provided "As Is" and "As Available".</p>
             <p>
-              Vectorize shall not be liable for any indirect, incidental, special, consequential, or punitive damages
-              resulting from your use of the service. Our total liability shall not exceed the amount paid by you in the
-              12 months preceding the claim.
+              Vectorize disclaims all warranties, express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the API will be uninterrupted, error-free, or completely secure.
             </p>
-          </section>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">8. Termination</h2>
+          <div className="pt-4">
+            <h2 className="text-xl font-bold text-black mb-3">6. Limitation of Liability</h2>
             <p>
-              We may terminate or suspend your access to the service at any time for violation of these terms or for any
-              other reason. You may terminate your account at any time by contacting us.
+              To the maximum extent permitted by law, Vectorize shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your access to or use of the API.
             </p>
-          </section>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4">9. Changes to Terms</h2>
-            <p>
-              We reserve the right to modify these terms at any time. We will notify users of significant changes via
-              email or through our service. Continued use of the service constitutes acceptance of the modified terms.
+          <div className="pt-4 mt-8 pt-8 border-t border-gray-200">
+            <p className="text-sm">
+              For legal inquiries or questions regarding this Agreement, please contact our legal team at <a href="mailto:contact@vectorize.in" className="text-blue-600 hover:underline font-medium">contact@vectorize.in</a>.
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-4">10. Contact Information</h2>
-            <p>
-              If you have any questions about these Terms of Service, please contact us at{" "}
-              <a href="mailto:contact@vectorize.in" className="text-blue-600 hover:underline">
-                contact@vectorize.in
-              </a>
-              .
-            </p>
-          </section>
+          </div>
         </div>
       </div>
     </div>
