@@ -94,7 +94,7 @@ export default function DashboardPage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <input
                     type="text"
-                    placeholder="begins_..."
+                    placeholder="vectorize_..."
                     value={apiKey}
                     onChange={(e) => setApiKey(e.target.value)}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black"
@@ -265,7 +265,7 @@ export default function DashboardPage() {
               <CardContent>
                 <div className="bg-gray-50 p-6 rounded-lg">
                   <pre className="text-sm overflow-x-auto">
-                    {`curl -X POST https://api.begins.site/v1/chat \\
+                    {`curl -X POST https://api.vectorize.in/v1/chat \\
   -H "Authorization: Bearer ${stats.api_key}" \\
   -H "Content-Type: application/json" \\
   -d '{

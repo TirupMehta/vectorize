@@ -19,16 +19,17 @@ export default function Navigation() {
     <nav className="w-full px-6 py-6 md:px-12 border-b border-gray-200">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link href="/" className="text-2xl font-bold tracking-tight">
-          Begins
+          <span className="font-bold text-xl tracking-tight hidden sm:inline-block">
+            Vectorize
+          </span>
         </Link>
         <div className="hidden md:flex space-x-6">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`transition-opacity ${
-                pathname === item.href ? "text-black font-medium" : "text-gray-600 hover:text-black"
-              }`}
+              className={`transition-opacity ${pathname === item.href ? "text-black font-medium" : "text-gray-600 hover:text-black"
+                }`}
             >
               {item.label}
             </Link>

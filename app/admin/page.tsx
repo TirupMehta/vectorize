@@ -30,7 +30,7 @@ export default function AdminDashboard() {
     window.scrollTo(0, 0)
 
     // Check if admin key exists in session storage
-    const savedKey = sessionStorage.getItem("begins_admin_key")
+    const savedKey = sessionStorage.getItem("vectorize_admin_key")
     if (savedKey) {
       setAdminKey(savedKey)
       setIsAuthenticated(true)
@@ -52,7 +52,7 @@ export default function AdminDashboard() {
           setStats(data)
         } catch (err) {
           setIsAuthenticated(false)
-          sessionStorage.removeItem("begins_admin_key")
+          sessionStorage.removeItem("vectorize_admin_key")
         } finally {
           setLoading(false)
         }
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
       setStats(data)
       setIsAuthenticated(true)
       // Save admin key to session storage
-      sessionStorage.setItem("begins_admin_key", adminKey)
+      sessionStorage.setItem("vectorize_admin_key", adminKey)
     } catch (err: any) {
       setError(err.message || "An error occurred")
       setIsAuthenticated(false)
@@ -142,7 +142,7 @@ export default function AdminDashboard() {
               <button
                 onClick={() => {
                   setIsAuthenticated(false)
-                  sessionStorage.removeItem("begins_admin_key")
+                  sessionStorage.removeItem("vectorize_admin_key")
                 }}
                 className="text-black hover:opacity-70 transition-opacity"
               >
