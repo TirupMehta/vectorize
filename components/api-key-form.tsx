@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Copy } from "lucide-react"
+import Link from "next/link"
 
 export default function ApiKeyForm() {
   const [email, setEmail] = useState("")
@@ -101,7 +102,7 @@ export default function ApiKeyForm() {
       </CardContent>
       <CardFooter className="flex justify-between">
         <p className="text-xs text-gray-500">
-          By generating an API key, you agree to our Terms of Service and Privacy Policy.
+          By generating an API key, you agree to our <Link href="/terms" className="underline hover:text-black">Terms of Service</Link> and <Link href="/privacy" className="underline hover:text-black">Privacy Policy</Link>.
         </p>
       </CardFooter>
     </Card>
