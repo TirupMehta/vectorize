@@ -116,11 +116,11 @@ export default function DashboardPage() {
                 <p className="text-gray-600 mb-4">
                   Get started with our free tier and access powerful AI capabilities instantly.
                 </p>
-                <div className="space-y-3">
-                  <Link href="/">
+                <div className="flex flex-col gap-3">
+                  <Link href="/" className="w-full">
                     <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">Get Free API Key</Button>
                   </Link>
-                  <Link href="/pricing">
+                  <Link href="/pricing" className="w-full">
                     <Button
                       variant="outline"
                       className="w-full border-black text-black hover:bg-black hover:text-white bg-transparent"
