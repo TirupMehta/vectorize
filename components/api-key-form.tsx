@@ -47,6 +47,7 @@ export default function ApiKeyForm() {
       }
 
       setApiKey(data.api_key)
+      localStorage.setItem("vectorize_api_key", data.api_key)
     } catch (err: any) {
       setError(err.message || "An error occurred")
     } finally {
