@@ -85,7 +85,7 @@ export default function PlaygroundPage() {
   }, [])
 
   const loadCompanyProfile = async (key: string) => {
-    if (!key || !key.startsWith("vectorize_")) {
+    if (!key || (!key.startsWith("vectorize_") && !key.startsWith("begins_"))) {
       setApiKeyValid(false)
       setProfileLoaded(false)
       return
@@ -152,7 +152,7 @@ export default function PlaygroundPage() {
       localStorage.setItem("vectorize_api_key", newApiKey)
     }
 
-    if (newApiKey.startsWith("vectorize_") && newApiKey.length > 10) {
+    if ((newApiKey.startsWith("vectorize_") || newApiKey.startsWith("begins_")) && newApiKey.length > 10) {
       loadCompanyProfile(newApiKey)
     } else {
       setApiKeyValid(false)
