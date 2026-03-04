@@ -34,7 +34,7 @@ async function setIPLimit(ip: string): Promise<void> {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { email } = body
+    const { email, inviteOnly } = body
 
     // Get IP address
     const ip = request.headers.get("x-forwarded-for") || request.headers.get("x-real-ip") || request.ip || "unknown"
@@ -56,6 +56,17 @@ export async function POST(request: NextRequest) {
         message: "Existing API key returned",
         documentation: "https://vectorize.in/docs",
       })
+    }
+
+    // If invite only mode is on and user doesn't exist, block creation
+    if (inviteOnly) {
+      return NextResponse.json(
+        {
+          error: "This is currently a private personal project. Automated public signups for new users are temporarily closed. Please contact contact@vectorize.in",
+          isInviteOnly: true
+        },
+        { status: 403 }
+      )
     }
 
     // Check IP limit for new users

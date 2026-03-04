@@ -22,12 +22,6 @@ export default function ApiKeyForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (INVITE_ONLY_MODE) {
-      setShowPopup(true)
-      return
-    }
-
     setLoading(true)
     setError("")
 
@@ -37,12 +31,19 @@ export default function ApiKeyForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          email,
+          inviteOnly: INVITE_ONLY_MODE
+        }),
       })
 
       const data = await response.json()
 
       if (!response.ok) {
+        if (data.isInviteOnly) {
+          setShowPopup(true)
+          return
+        }
         throw new Error(data.error || "Failed to generate API key")
       }
 
