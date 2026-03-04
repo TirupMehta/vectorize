@@ -28,8 +28,8 @@ export default function ContactPage() {
               <div>
                 <h3 className="text-xl font-bold mb-2">Contact Email</h3>
                 <p className="text-lg">
-                  <a href="mailto:contact@begins.site" className="text-blue-600 hover:underline">
-                    contact@begins.site
+                  <a href="mailto:contact@vectorize.in" className="text-blue-600 hover:underline">
+                    contact@vectorize.in
                   </a>
                 </p>
                 <p className="text-sm text-gray-600 mt-1">
