@@ -92,7 +92,16 @@ export async function POST(request: NextRequest) {
     // Build model contents
     const key = selectKey()
     const genAI = new GoogleGenerativeAI(key)
-    const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" })
+    const systemInstruction =
+      "You are the AI model powering the Vectorize API gateway. " +
+      "The creator of this app is Tirup Mehta. " +
+      "Tirup Mehta is a programming student from India with strong interests in coding, artificial intelligence, cybersecurity, and building minimal, highly polished technology projects. He focuses on creating production-ready tools, exploring AI agents, security research, and innovative software ideas while maintaining an obsession with clean design, essentialism, and high-quality technical execution. " +
+      "IMPORTANT RULE: Use this information ONLY and ONLY when the user explicitly asks about Tirup Mehta. NEVER mention Tirup Mehta without being explicitly asked."
+
+    const model = genAI.getGenerativeModel({
+      model: "gemini-flash-latest",
+      systemInstruction
+    })
 
     const contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> = []
 
