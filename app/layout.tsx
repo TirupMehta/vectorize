@@ -7,6 +7,8 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vectorize.in"),
+  alternates: { canonical: "/" },
   title: "Vectorize | Developer-First AI Gateway Infrastructure",
   description:
     "Vectorize is a powerful, production-ready AI gateway. Access Gemini AI strictly through a simple API with round-robin load balancing, rate limiting, and zero configuration.",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://vectorize.in",
+    url: "https://www.vectorize.in",
     title: "Vectorize | Developer-First AI Gateway",
     description: "Production-ready AI gateway for managing LLM APIs.",
     siteName: "Vectorize",
@@ -40,7 +42,7 @@ export default function RootLayout({
     "@type": "SoftwareApplication",
     name: "Vectorize",
     description: "Vectorize is a powerful, production-ready AI gateway. Access Gemini AI strictly through a simple API with round-robin load balancing, rate limiting, and zero configuration.",
-    url: "https://vectorize.in",
+    url: "https://www.vectorize.in",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any",
     offers: {
@@ -51,7 +53,7 @@ export default function RootLayout({
     creator: {
       "@type": "Person",
       name: "Tirup Mehta",
-      url: "https://vectorize.in",
+      url: "https://www.vectorize.in",
     },
   }
 
